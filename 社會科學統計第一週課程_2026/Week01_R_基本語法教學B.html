@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week01｜R 基本語法 Tutorial</title>
+<style>
+
+    body {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      line-height: 1.75;
+      background: #fafafa;
+      color: #2c3e50;
+      font-size: 24px !important;
+    }
+
+    pre code {
+      font-size: 22px !important;
+      line-height: 1.65 !important;
+      display: block;
+      padding: 14px;
+      background: #fff !important;
+      border: 1px solid #e1e8ed;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 5px 0;
+    }
+
+    details { margin: 20px 0; }
+    summary {
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #f0f8ff, #e6f3ff);
+      border-radius: 8px;
+      border-left: 6px solid #3498db;
+      transition: all 0.3s;
+    }
+    summary:hover { background: #d6eaff; }
+    details .tips-block p { line-height: 1.45 !important; margin: 0.35em !important; }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin: 20px 0;
+      color: #2c3e50;
+      line-height: 1.2;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei UI', sans-serif;
+    }
+    .hero p {
+      text-align: center;
+      font-size: 1.5rem;
+      margin: 4px 0;
+      color: #34495e;
+      line-height: 1.3;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    .toc-banner {
+      display: block;
+      background: #e6f2ff;
+      color: #2c3e50;
+      font-size: 26px !important;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin: 20px 0 10px 0;
+    }
+    .btoc-banner {
+      display: block;
+      background: #bffff3;
+      color: #2c3e50;
+      font-size: 24px !important;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 12px 0 6px 0;
+    }
+    .ctoc-banner {
+      display: block;
+      background: #e9e9e9;
+      color: #2c3e50;
+      font-size: 20px !important;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin: 5px 0;
+    }
+    .ttoc-banner {
+      display: block;
+      background: #e9fade;
+      color: #2c3e50;
+      font-size: 26px !important;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    .pane-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0 28px 0;
+    }
+    .pane-card {
+      background: #fff;
+      border: 1px solid #dfe7ee;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    }
+    .pane-card h3 { margin: 0 0 8px 0; font-size: 1.35rem; color: #245b86; }
+    .pane-card p { margin: 5px 0; font-size: 0.95em; }
+    .pane-card .where { font-weight: 700; color: #16a085; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e1e8ed;
+      margin: 20px 0;
+    }
+    .flow span {
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #e6f2ff;
+      font-weight: 700;
+    }
+    .flow b { color: #7f8c8d; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin: 16px 0 28px 0;
+      font-size: 0.9em;
+    }
+    th, td { border: 1px solid #d9e1e8; padding: 12px 14px; vertical-align: top; }
+    th { background: #e6f2ff; text-align: left; }
+    tr:nth-child(even) td { background: #fbfdff; }
+
+    .note {
+      background: #fff8e8;
+      border-left: 6px solid #f39c12;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 8px;
+    }
+    .good {
+      background: #eefaf1;
+      border-left: 6px solid #27ae60;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 8px;
+    }
+    .mini {
+      font-size: 0.88em;
+      color: #5f6f7f;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px 16px;
+      align-items: start;
+      margin: 10px 0 25px 0;
+    }
+    .time {
+      background: #2f80b9;
+      color: white;
+      font-weight: 700;
+      border-radius: 8px;
+      text-align: center;
+      padding: 8px 6px;
+    }
+    .activity {
+      background: #fff;
+      border: 1px solid #dde5ec;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 70px;
+      padding: 30px;
+      color: #7f8c8d;
+      border-top: 2px solid #ecf0f1;
+      font-size: 1.05rem;
+    }
+
+    a { color: #2471a3; }
+    kbd {
+      background: #f3f3f3;
+      border: 1px solid #ccc;
+      border-bottom: 2px solid #bbb;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: .82em;
+    }
+
+    @media (max-width: 850px) {
+      body { font-size: 20px !important; padding: 16px; }
+      .pane-grid { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 90px 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1.2rem; }
+    }
+  
+
+
+.function-card{background:#fff;border:1px solid #dfe7ee;border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.function-card .fn-title{display:block;background:#bffff3;color:#2c3e50;font-size:24px;font-weight:700;padding:6px 12px;border-radius:6px;margin:0 0 10px 0;font-family:Menlo,Monaco,Consolas,"Courier New",monospace}
+.function-card .desc{background:#eefaf1;border-left:6px solid #27ae60;padding:10px 14px;border-radius:6px;margin:10px 0}
+.function-card .label{font-weight:700;margin:12px 0 5px 0;color:#34495e}
+.function-card pre{margin:5px 0 10px 0}
+.function-card pre.output{background:#fbfdff;border:1px solid #d9e1e8;border-radius:8px;padding:14px 16px;font-size:20px;line-height:1.55;white-space:pre-wrap;overflow-x:auto}
+.function-card .interp{background:#fff8e8;border-left:6px solid #f39c12;padding:10px 14px;border-radius:6px;margin-top:10px}
+.dataset-table td,.dataset-table th{font-size:.86em;white-space:nowrap}
+.dataset-table td.textcol{white-space:normal;min-width:280px}
+.inline-code{font-family:Menlo,Monaco,Consolas,"Courier New",monospace;background:#f3f3f3;padding:2px 6px;border-radius:4px}
+.syntax-note{background:#fff8e8;border-left:6px solid #f39c12;padding:14px 18px;margin:18px 0;border-radius:8px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>國立政治大學選舉研究中心<br>陳陸輝教授 社會科學統計實作</h1>
+  <p><strong>Week01 - R 基本語法 Tutorial</strong></p>
+  <p>2026-12-02</p>
+  <p>講員：倪世傑 博士</p>
+  <p>E-mail：georgenee0502@gmail.com</p>
+</div>
+
+<details open>
+  <summary>學習目標</summary>
+  <div class="tips-block">
+    <p>1. 使用 <code>dim()</code>、<code>nrow()</code>、<code>ncol()</code>、<code>names()</code>、<code>str()</code> 與 <code>class()</code> 檢查 data frame。</p>
+    <p>2. 理解 <code>[row, column]</code>，能找到 cell value，並抽取指定 rows 或 columns。</p>
+    <p>3. 使用 <code>is.na()</code>、<code>which()</code> 找出遺漏值，並用 <code>nchar()</code> 計算文字字數。</p>
+    <p>4. 建立新的 columns，使用 <code>paste()</code> 組合文字，並進行指定範圍的 row 檢索。</p>
+    <p>5. 練習修改 cell value、條件判斷、文字搜尋與基本資料品質檢查。</p>
+    <p>6. 使用 <code>range()</code>、<code>rm()</code> 與 <code>save.image()</code> 完成基本資料與工作空間管理。</p>
+    <p>7. 最後再理解 <code>c()</code>、<code>data.frame()</code>、<code>cbind()</code>、<code>rbind()</code> 如何建立與合併資料。</p>
+  </div>
+</details>
+
+<span class="toc-banner">教學流程</span>
+<div class="timeline">
+  <div class="time">A</div><div class="activity"><strong>先看資料結構</strong>：rows、columns、資料型態。</div>
+  <div class="time">B</div><div class="activity"><strong>定位資料</strong>：column、row、cell value 與指定範圍。</div>
+  <div class="time">C</div><div class="activity"><strong>處理遺漏值</strong>：找出 NA、定位 NA、用 nchar() 補上字數。</div>
+  <div class="time">D</div><div class="activity"><strong>新增欄位與文字組合</strong>：建立新 column、使用 paste()。</div>
+  <div class="time">E</div><div class="activity"><strong>範圍檢索</strong>：用 &gt;=、&lt;= 與 &amp; 抽取指定 rows。</div>
+  <div class="time">F</div><div class="activity"><strong>描述與檢查</strong>：range、summary、table、duplicate、條件式搜尋。</div>
+  <div class="time">G</div><div class="activity"><strong>文字處理</strong>：grepl()、grep()、gsub()。</div>
+  <div class="time">H</div><div class="activity"><strong>工作空間管理</strong>：rm()、save.image()。</div>
+  <div class="time">I</div><div class="activity"><strong>建立資料</strong>：最後才介紹 data.frame() 與合併。</div>
+</div>
+
+
+<span class="toc-banner">課堂共用資料：news</span>
+<p>本 tutorial 延續前一份 RStudio 講義的 <code>news</code>。一開始先使用前 8 個 rows，再用 R code 把第 9 與第 10 個 rows 加進 <code>news</code>。這樣可以直接練習 <code>[row, column]</code> 與 assignment。</p>
+<div class="good"><strong>資料型態：</strong> <code>word_count</code> 為 numeric、<code>text</code> 為 character、<code>party</code> 為 factor（Category）、<code>date</code> 為 Date。Logical 則由條件判斷產生。</div>
+
+<div class="function-card">
+<span class="fn-title">用 code 加入第 9 個 row</span>
+<div class="desc"><strong>功能：</strong>在 <code>news</code> 的第 9 個 row 寫入一整筆 observation。逗號前的 <code>9</code> 指定第 9 row；逗號後留白，表示這一列的所有 columns 都要填入。</div>
+<div class="note"><strong>list()</strong>：把這一個 row 中各 column 要填入的值依序放在一起。順序必須和 <code>news</code> 的 columns 一致。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[9, ] &lt;- list(
+  8,
+  "H報",
+  "Blue",
+  13,
+  "台灣持續拓展國際外交與合作",
+  as.Date("2026-05-05")
+)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">第 9 row 被加入 news：
+9   8   H報   Blue   13   台灣持續拓展國際外交與合作   2026-05-05</pre>
+<div class="interp"><strong>結果解讀：</strong>現在 <code>news</code> 有 9 個 rows。第 9 row 是 H報，內容與第 8 row 相同，因此之後也可以用來示範 duplicate。</div>
+</div>
+
+<div class="function-card">
+<span class="fn-title">再用 code 加入第 10 個 row</span>
+<div class="desc"><strong>功能：</strong>用同樣的 row assignment，把 I報加入第 10 row。這一筆的 <code>word_count</code> 先故意設定成 <code>NA</code>，稍後用 <code>nchar()</code> 計算。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[10, ] &lt;- list(
+  9,
+  "I報",
+  "Green",
+  NA,
+  "台灣購買美國戰鬥機",
+  as.Date("2026-05-06")
+)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">第 10 row 被加入 news：
+10   9   I報   Green   NA   台灣購買美國戰鬥機   2026-05-06</pre>
+<div class="interp"><strong>結果解讀：</strong><code>news</code> 現在共有 10 個 rows；第 10 row 的 word_count 是 missing value。</div>
+</div>
+
+<table class="dataset-table">
+<thead><tr><th>row</th><th>id</th><th>media</th><th>party</th><th>word_count</th><th>text</th><th>date</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>A報</td><td>Blue</td><td>5</td><td class="textcol">中國施壓台</td><td>2026-04-20</td></tr>
+<tr><td>2</td><td>2</td><td>B報</td><td>Green</td><td>6</td><td class="textcol">台灣強化外交</td><td>2026-04-21</td></tr>
+<tr><td>3</td><td>3</td><td>C報</td><td>Blue</td><td>6</td><td class="textcol">政府改善兩岸</td><td>2026-04-22</td></tr>
+<tr><td>4</td><td>4</td><td>D報</td><td>Green</td><td>8</td><td class="textcol">中國增加軍事壓力</td><td>2026-04-23</td></tr>
+<tr><td>5</td><td>5</td><td>E報</td><td>Neutral</td><td>8</td><td class="textcol">外交行程受到關注</td><td>2026-04-24</td></tr>
+<tr><td>6</td><td>6</td><td>F報</td><td>Blue</td><td>8</td><td class="textcol">政府強調民主安全</td><td>2026-05-03</td></tr>
+<tr><td>7</td><td>7</td><td>G報</td><td>Green</td><td>10</td><td class="textcol">中國影響區域安全穩定</td><td>2026-05-04</td></tr>
+<tr><td>8</td><td>8</td><td>H報</td><td>Blue</td><td>13</td><td class="textcol">台灣持續拓展國際外交與合作</td><td>2026-05-05</td></tr>
+<tr><td>9</td><td>8</td><td>H報</td><td>Blue</td><td>13</td><td class="textcol">台灣持續拓展國際外交與合作</td><td>2026-05-05</td></tr>
+<tr><td>10</td><td>9</td><td>I報</td><td>Green</td><td>NA</td><td class="textcol">台灣購買美國戰鬥機</td><td>2026-05-06</td></tr>
+</tbody>
+</table>
+<div class="note"><strong>注意：</strong>左邊的 row number 是 R 的列位置；<code>id</code> 是資料中的變項。第 9 row 的 id 仍然是 8，因為它刻意做成第 8 row 的 duplicate。</div>
+<span class="toc-banner">1. 檢查資料結構</span><div class="function-card">
+<span class="fn-title">dim(news)</span>
+<div class="desc"><strong>功能：</strong>查看 data frame 的維度，也就是 rows 與 columns 的數量。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">dim(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 10  6</pre>
+<div class="interp"><strong>結果解讀：</strong>news 有 10 rows、6 columns。</div>
+</div><div class="function-card">
+<span class="fn-title">nrow(news)</span>
+<div class="desc"><strong>功能：</strong>查看 data frame 有幾個 rows；每一 row 通常是一筆 observation。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">nrow(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 10</pre>
+<div class="interp"><strong>結果解讀：</strong>news 有 10 筆 observations。</div>
+</div><div class="function-card">
+<span class="fn-title">ncol(news)</span>
+<div class="desc"><strong>功能：</strong>查看 data frame 有幾個 columns；每一 column 通常是一個 variable。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">ncol(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 6</pre>
+<div class="interp"><strong>結果解讀：</strong>news 有 6 個 variables。</div>
+</div><div class="function-card">
+<span class="fn-title">names(news)</span>
+<div class="desc"><strong>功能：</strong>查看 data frame 的 column 名稱。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">names(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "id" "media" "party" "word_count" "text" "date"</pre>
+<div class="interp"><strong>結果解讀：</strong>六個 columns 分別是 id、media、party、word_count、text、date。</div>
+</div><div class="function-card">
+<span class="fn-title">head(news, n = 3)</span>
+<div class="desc"><strong>功能：</strong>快速查看最前面的資料；n = 3 指定顯示前 3 rows。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">head(news, n = 3)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">  id media party word_count       text       date
+1  1   A報   Blue          5  中國施壓台 2026-04-20
+2  2   B報  Green          6 台灣強化外交 2026-04-21
+3  3   C報   Blue          6 政府改善兩岸 2026-04-22</pre>
+<div class="interp"><strong>結果解讀：</strong>只顯示 news 的前 3 rows。</div>
+</div><div class="function-card">
+<span class="fn-title">str(news)</span>
+<div class="desc"><strong>功能：</strong>一次查看 data frame 的結構，以及各 column 在 R 中的資料型態。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">str(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">'data.frame': 10 obs. of  6 variables:
+ $ id        : num  1 2 3 4 5 6 7 8 8 9
+ $ media     : chr  "A報" "B報" "C報" "D報" ...
+ $ party     : Factor w/ 3 levels "Blue","Green",..: 1 2 1 2 3 1 2 1 1 2
+ $ word_count: num  5 6 6 8 8 8 10 13 13 NA
+ $ text      : chr  "中國施壓台" "台灣強化外交" "政府改善兩岸" ...
+ $ date      : Date, format: "2026-04-20" "2026-04-21" ...</pre>
+<div class="interp"><strong>結果解讀：</strong>可以同時看到 10 observations、6 variables，以及 numeric、character、factor、Date 等型態。</div>
+</div><div class="function-card">
+<span class="fn-title">class(news$word_count)</span>
+<div class="desc"><strong>功能：</strong>查看 <code>word_count</code> column 在 R 中的資料型態。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">class(news$word_count)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "numeric"</pre>
+<div class="interp"><strong>結果解讀：</strong>word_count 是 Numeric（數值型）資料。</div>
+</div><div class="function-card">
+<span class="fn-title">class(news$text)</span>
+<div class="desc"><strong>功能：</strong>查看 <code>text</code> column 在 R 中的資料型態。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">class(news$text)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "character"</pre>
+<div class="interp"><strong>結果解讀：</strong>text 是 Character（文字型）資料。</div>
+</div><div class="function-card">
+<span class="fn-title">class(news$party)</span>
+<div class="desc"><strong>功能：</strong>查看 <code>party</code> column 在 R 中的資料型態。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">class(news$party)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "factor"</pre>
+<div class="interp"><strong>結果解讀：</strong>party 是 Category，在 R 中以 factor 表示。</div>
+</div><div class="function-card">
+<span class="fn-title">class(news$date)</span>
+<div class="desc"><strong>功能：</strong>查看 <code>date</code> column 在 R 中的資料型態。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">class(news$date)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "Date"</pre>
+<div class="interp"><strong>結果解讀：</strong>date 是日期型資料。</div>
+</div><span class="toc-banner">2. 取出 Column、Row 與 Cell value</span><div class="function-card">
+<span class="fn-title">news$party</span>
+<div class="desc"><strong>功能：</strong>使用 $ 從 data frame 中取出指定的 column。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$party</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] Blue Green Blue Green Neutral Blue Green Blue Blue Green
+Levels: Blue Green Neutral</pre>
+<div class="interp"><strong>結果解讀：</strong>R 回傳 party column 的 10 個值。</div>
+</div><div class="function-card">
+<span class="fn-title">news[3, 2]</span>
+<div class="desc"><strong>功能：</strong>使用 [row, column] 找到單一 cell value。逗號前是 row，逗號後是 column。</div>
+<div class="note"><strong>讀法：</strong><code>news[3, 2]</code> = news 的第 3 row、第 2 column。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[3, 2]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "C報"</pre>
+<div class="interp"><strong>結果解讀：</strong>第 3 個 row、第 2 個 column（media）的 cell value 是「C報」。</div>
+</div><div class="function-card">
+<span class="fn-title">news[1, ]</span>
+<div class="desc"><strong>功能：</strong>只指定 row；逗號後留白，表示保留所有 columns。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[1, ]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">  id media party word_count      text       date
+1  1   A報  Blue          5 中國施壓台 2026-04-20</pre>
+<div class="interp"><strong>結果解讀：</strong>取出第 1 筆 observation。</div>
+</div><div class="function-card">
+<span class="fn-title">news[, "text"]</span>
+<div class="desc"><strong>功能：</strong>逗號前留白表示保留所有 rows，只取出 text column。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[, "text"]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output"> [1] "中國施壓台"                 "台灣強化外交"
+ [3] "政府改善兩岸"               "中國增加軍事壓力"
+ [5] "外交行程受到關注"           "政府強調民主安全"
+ [7] "中國影響區域安全穩定"       "台灣持續拓展國際外交與合作"
+ [9] "台灣持續拓展國際外交與合作" "台灣購買美國戰鬥機"</pre>
+<div class="interp"><strong>結果解讀：</strong>R 回傳整個 text column。</div>
+</div>
+<div class="function-card">
+<span class="fn-title">A &lt;- news[c(4, 6, 9:10), ]</span>
+<div class="desc"><strong>功能：</strong>抽取不連續的 rows，並把結果存成一個新的 data frame <code>A</code>。<code>c()</code> 把第 4、6 與 <code>9:10</code> 組合成 row positions。</div>
+<div class="note"><strong>語法拆解：</strong><code>c(4, 6, 9:10)</code> = 4、6、9、10；逗號後留白表示保留所有 columns；<code>A &lt;-</code> 表示把抽出的結果指定給新的物件 A。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">A &lt;- news[c(4, 6, 9:10), ]
+A</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">   id media party word_count                         text       date
+4   4   D報 Green          8             中國增加軍事壓力 2026-04-23
+6   6   F報  Blue          8             政府強調民主安全 2026-05-03
+9   8   H報  Blue         13 台灣持續拓展國際外交與合作 2026-05-05
+10  9   I報 Green         NA           台灣購買美國戰鬥機 2026-05-06</pre>
+<div class="interp"><strong>結果解讀：</strong><code>A</code> 是一個新的 4 rows × 6 columns data frame；原本的 <code>news</code> 不會被刪除或改變。</div>
+</div>
+<div class="function-card">
+<span class="fn-title">news[, c(2, 5)]</span>
+<div class="desc"><strong>功能：</strong>抽取指定 columns。第 2 column 是 media，第 5 column 是 text。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[, c(2, 5)]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">   media                         text
+1    A報                   中國施壓台
+2    B報                  台灣強化外交
+3    C報                  政府改善兩岸
+4    D報              中國增加軍事壓力
+5    E報              外交行程受到關注
+6    F報              政府強調民主安全
+7    G報          中國影響區域安全穩定
+8    H報  台灣持續拓展國際外交與合作
+9    H報  台灣持續拓展國際外交與合作
+10   I報            台灣購買美國戰鬥機</pre>
+<div class="interp"><strong>結果解讀：</strong>只留下第 2 與第 5 columns。</div>
+</div><span class="toc-banner">3. 找出遺漏值、計算字數與修改 Cell value</span><div class="function-card">
+<span class="fn-title">is.na(news$word_count)</span>
+<div class="desc"><strong>功能：</strong>逐筆檢查 word_count 是否為 NA。是 NA 回傳 TRUE，否則 FALSE。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">is.na(news$word_count)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE TRUE</pre>
+<div class="interp"><strong>結果解讀：</strong>第 10 筆的 word_count 是缺失值。</div>
+</div><div class="function-card">
+<span class="fn-title">which(is.na(news$word_count))</span>
+<div class="desc"><strong>功能：</strong>which() 會把 TRUE 所在的位置轉成 row index。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">which(is.na(news$word_count))</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 10</pre>
+<div class="interp"><strong>結果解讀：</strong>缺失值位於第 10 row。</div>
+</div><div class="function-card">
+<span class="fn-title">news[is.na(news$word_count), ]</span>
+<div class="desc"><strong>功能：</strong>把 Logical 條件直接放進 row 的位置，只抽出 word_count 為 NA 的資料。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[is.na(news$word_count), ]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">   id media party word_count               text       date
+10  9   I報 Green         NA 台灣購買美國戰鬥機 2026-05-06</pre>
+<div class="interp"><strong>結果解讀：</strong>找出 I報這一筆含有 missing value 的 observation。</div>
+</div><div class="function-card">
+<span class="fn-title">sum(is.na(news$word_count))</span>
+<div class="desc"><strong>功能：</strong>計算 TRUE 的數量，因此可用來計算 missing values 有幾筆。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">sum(is.na(news$word_count))</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 1</pre>
+<div class="interp"><strong>結果解讀：</strong>word_count 目前有 1 個 NA。</div>
+</div><div class="function-card">
+<span class="fn-title">nchar(news$text[10])</span>
+<div class="desc"><strong>功能：</strong>nchar() 計算 character string 中有多少個字元。</div>
+<div class="note"><strong>nchar()：</strong>英文可理解為 number of characters。空格與標點若存在，也會被計入字元數。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">nchar(news$text[10])</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 9</pre>
+<div class="interp"><strong>結果解讀：</strong>「台灣購買美國戰鬥機」共有 9 個中文字，因此正確的 word_count 是 9。</div>
+</div><div class="function-card">
+<span class="fn-title">news[10, 4] &lt;- nchar(news[10, 5])</span>
+<div class="desc"><strong>功能：</strong>把第 10 row、第 5 column（text）的字數，寫入第 10 row、第 4 column（word_count）。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[10, 4] &lt;- nchar(news[10, 5])
+news[10, ]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">   id media party word_count               text       date
+10  9   I報 Green          9 台灣購買美國戰鬥機 2026-05-06</pre>
+<div class="interp"><strong>結果解讀：</strong>原本的 NA 已被正確字數 9 取代。</div>
+</div><div class="function-card">
+<span class="fn-title">news[10, 3] &lt;- "Blue"</span>
+<div class="desc"><strong>功能：</strong>修改單一 cell value。這裡把第 10 row、第 3 column（party）由 Green 改為 Blue。</div>
+<div class="note"><strong>語法注意：</strong>data frame 的 row / column 索引使用方括號 <code>[ ]</code>，所以是 <code>news[10, 3]</code>，不是 <code>news(10, 3)</code>。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[10, 3] &lt;- "Blue"
+news[10, 3]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] Blue
+Levels: Blue Green Neutral</pre>
+<div class="interp"><strong>結果解讀：</strong>第 10 筆 party 已改成 Blue。</div>
+</div><div class="function-card">
+<span class="fn-title">news[10, 3] &lt;- "Green"</span>
+<div class="desc"><strong>功能：</strong>示範完成後，把第 10 筆 party 改回原本的 Green，後面的分析仍使用原始設定。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news[10, 3] &lt;- "Green"
+news[10, 3]</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] Green
+Levels: Blue Green Neutral</pre>
+<div class="interp"><strong>結果解讀：</strong>第 10 筆資料恢復為 Green。</div>
+</div>
+<span class="toc-banner">4. 建立新的 Column 與組合文字</span>
+
+<div class="function-card">
+<span class="fn-title">news$nation &lt;- ""</span>
+<div class="desc"><strong>功能：</strong>在既有的 data frame 中建立一個新的 column。只要指定一個原本不存在的 column 名稱，R 就會新增這個欄位。</div>
+<div class="note"><strong>語法：</strong><code>dataframe$new_column &lt;- value</code>。左邊指定新欄位，右邊指定要放入的值。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$nation &lt;- ""</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">news 現在多出一個 nation column；10 個 rows 的值目前都是空白文字。</pre>
+<div class="interp"><strong>結果解讀：</strong>這裡先建立一個空白的 nation 欄位，之後可以再依研究需要填入國家名稱。</div>
+</div>
+
+<div class="function-card">
+<span class="fn-title">news$標題 &lt;- "[標題]"</span>
+<div class="desc"><strong>功能：</strong>建立新的 <code>標題</code> column，並把同一個文字值放到每一個 row。</div>
+<div class="note"><strong>為什麼每一列都會出現？</strong>右邊只有一個值 <code>"[標題]"</code>，R 會把這個值重複套用到 data frame 的全部 rows。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$標題 &lt;- "[標題]"
+news$標題</code></pre>
+<div class="label">執行結果</div>
+<pre class="output"> [1] "[標題]" "[標題]" "[標題]" "[標題]" "[標題]"
+ [6] "[標題]" "[標題]" "[標題]" "[標題]" "[標題]"</pre>
+<div class="interp"><strong>結果解讀：</strong>news 新增了一個 character 型態的 <code>標題</code> column。</div>
+</div>
+
+<div class="function-card">
+<span class="fn-title">paste()</span>
+<div class="desc"><strong>功能：</strong><code>paste()</code> 用來把兩個或更多文字向量逐筆接在一起。</div>
+<div class="note"><strong>基本語法：</strong><code>paste(文字1, 文字2, sep = "分隔符號")</code>。<br>
+<code>sep</code> 是 separator；<code>sep = ""</code> 表示兩段文字中間不要加入任何空格或符號。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$new_headline &lt;- paste(news$標題, news$text, sep = "")
+news$new_headline</code></pre>
+<div class="label">執行結果</div>
+<pre class="output"> [1] "[標題]中國施壓台"
+ [2] "[標題]台灣強化外交"
+ [3] "[標題]政府改善兩岸"
+ [4] "[標題]中國增加軍事壓力"
+ [5] "[標題]外交行程受到關注"
+ [6] "[標題]政府強調民主安全"
+ [7] "[標題]中國影響區域安全穩定"
+ [8] "[標題]台灣持續拓展國際外交與合作"
+ [9] "[標題]台灣持續拓展國際外交與合作"
+[10] "[標題]台灣購買美國戰鬥機"</pre>
+<div class="interp"><strong>結果解讀：</strong><code>paste()</code> 逐 row 把 <code>標題</code> 與 <code>text</code> 接在一起，並把結果存成新的 <code>new_headline</code> column。</div>
+</div>
+
+<div class="function-card">
+<span class="fn-title">paste() 的三個部分</span>
+<div class="desc">
+<strong>news$標題：</strong>第一段文字。<br>
+<strong>news$text：</strong>第二段文字。<br>
+<strong>sep = ""：</strong>指定兩段文字之間的分隔方式；空字串表示直接連接。
+</div>
+<div class="note"><strong>語法注意：</strong><code>paste()</code> 是 function，所以要使用小括號 <code>()</code>；不是 <code>paste[...]</code>。</div>
+</div>
+
+
+<span class="toc-banner">5. range()：找出最大值與最小值</span>
+
+<div class="function-card">
+<span class="fn-title">range(news$word_count, na.rm = TRUE)</span>
+<div class="desc"><strong>功能：</strong><code>range()</code> 用來查看數值資料的範圍，一次回傳最小值與最大值。</div>
+<div class="note"><strong>結果順序：</strong>第一個值是 minimum；第二個值是 maximum。<br>
+<strong>na.rm = TRUE：</strong>先忽略 NA（missing value）再計算，否則資料中有 NA 時無法直接得到完整範圍。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">range(news$word_count, na.rm = TRUE)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1]  5 13</pre>
+<div class="interp"><strong>結果解讀：</strong><code>word_count</code> 的最小值是 5，最大值是 13。</div>
+</div>
+
+<span class="toc-banner">6. 特定範圍內的檢索</span>
+
+
+<div class="function-card">
+<span class="fn-title">word_count 在 6 以上、8 以下</span>
+<div class="desc"><strong>功能：</strong>同時設定下限與上限，只保留符合指定範圍的 rows。</div>
+<div class="note">
+<strong>條件拆解：</strong><br>
+<code>news$word_count &gt;= 6</code> = word_count 大於或等於 6。<br>
+<code>news$word_count &lt;= 8</code> = word_count 小於或等於 8。<br>
+<code>&amp;</code> = AND，表示左右兩個條件都必須成立。
+</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$word_count &gt;= 6 &amp; news$word_count &lt;= 8</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] FALSE TRUE TRUE TRUE TRUE TRUE FALSE FALSE FALSE FALSE</pre>
+<div class="interp"><strong>結果解讀：</strong>TRUE 表示該 row 的 word_count 位於 6–8 的範圍內。</div>
+</div>
+
+<div class="function-card">
+<span class="fn-title">newc &lt;- news[news$word_count &gt;= 6 &amp; news$word_count &lt;= 8, ]</span>
+<div class="desc"><strong>功能：</strong>把範圍條件放在 row 的位置，只抽取 word_count 為 6、7、8 的 observations，並把結果存成新的 data frame <code>newc</code>。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">newc &lt;- news[news$word_count &gt;= 6 &amp; news$word_count &lt;= 8, ]
+newc</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">  id media   party word_count             text       date
+2  2   B報   Green          6     台灣強化外交 2026-04-21
+3  3   C報    Blue          6     政府改善兩岸 2026-04-22
+4  4   D報   Green          8 中國增加軍事壓力 2026-04-23
+5  5   E報 Neutral          8 外交行程受到關注 2026-04-24
+6  6   F報    Blue          8 政府強調民主安全 2026-05-03</pre>
+<div class="interp"><strong>結果解讀：</strong><code>newc</code> 只保留 5 個符合「6 字以上、8 字以下」條件的 rows。</div>
+</div>
+
+<span class="toc-banner">7. 快速描述資料</span><div class="function-card">
+<span class="fn-title">summary(news$word_count)</span>
+<div class="desc"><strong>功能：</strong>快速摘要數值變項：最小值、四分位數、中位數、平均數與最大值。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">summary(news$word_count)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
+   5.00    6.50    8.00    8.60    9.75   13.00</pre>
+<div class="interp"><strong>結果解讀：</strong>第 10 筆已補成 9，因此此時沒有 NA；平均 word_count 為 8.6。</div>
+</div><div class="function-card">
+<span class="fn-title">length(news$text)</span>
+<div class="desc"><strong>功能：</strong>計算 vector 有多少個 elements。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">length(news$text)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 10</pre>
+<div class="interp"><strong>結果解讀：</strong>text column 有 10 筆文字。</div>
+</div><div class="function-card">
+<span class="fn-title">unique(news$party)</span>
+<div class="desc"><strong>功能：</strong>找出不重複的類別值。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">unique(news$party)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] Blue Green Neutral
+Levels: Blue Green Neutral</pre>
+<div class="interp"><strong>結果解讀：</strong>party 有 Blue、Green、Neutral 三種類別。</div>
+</div><div class="function-card">
+<span class="fn-title">table(news$party)</span>
+<div class="desc"><strong>功能：</strong>建立次數分配表，計算每個類別各有幾筆。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">table(news$party)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">
+   Blue   Green Neutral
+      5       4       1</pre>
+<div class="interp"><strong>結果解讀：</strong>Blue 5 筆、Green 4 筆、Neutral 1 筆。</div>
+</div><div class="function-card">
+<span class="fn-title">sum(news$word_count)</span>
+<div class="desc"><strong>功能：</strong>將 word_count 加總。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">sum(news$word_count)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 86</pre>
+<div class="interp"><strong>結果解讀：</strong>10 筆 word_count 的總和為 86。</div>
+</div><div class="function-card">
+<span class="fn-title">mean(news$word_count)</span>
+<div class="desc"><strong>功能：</strong>計算 word_count 的平均數。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">mean(news$word_count)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 8.6</pre>
+<div class="interp"><strong>結果解讀：</strong>平均每筆 text 為 8.6 個字元。</div>
+</div><span class="toc-banner">8. 檢查資料品質</span><div class="function-card">
+<span class="fn-title">duplicated(news)</span>
+<div class="desc"><strong>功能：</strong>判斷每一 row 是否已經在前面出現過；重複 row 回傳 TRUE。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">duplicated(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE TRUE FALSE</pre>
+<div class="interp"><strong>結果解讀：</strong>第 9 row 與第 8 row 完全相同，因此第 9 個位置是 TRUE。</div>
+</div><div class="function-card">
+<span class="fn-title">sum(duplicated(news))</span>
+<div class="desc"><strong>功能：</strong>計算 duplicate rows 的數量。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">sum(duplicated(news))</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 1</pre>
+<div class="interp"><strong>結果解讀：</strong>共有 1 筆 duplicate。</div>
+</div><div class="function-card">
+<span class="fn-title">anyDuplicated(news)</span>
+<div class="desc"><strong>功能：</strong>快速找第一筆 duplicate 的位置；沒有 duplicate 時回傳 0。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">anyDuplicated(news)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 9</pre>
+<div class="interp"><strong>結果解讀：</strong>第一筆被判定為重複的資料位於第 9 row。</div>
+</div><span class="toc-banner">9. 條件式搜尋：Logical TRUE / FALSE</span><div class="function-card">
+<span class="fn-title">news$party == "Blue"</span>
+<div class="desc"><strong>功能：</strong>判斷每一筆 party 是否等於 Blue。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$party == "Blue"</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] TRUE FALSE TRUE FALSE FALSE TRUE FALSE TRUE TRUE FALSE</pre>
+<div class="interp"><strong>結果解讀：</strong>TRUE 的 rows 是 Blue。</div>
+</div><div class="function-card">
+<span class="fn-title">news$party != "Blue"</span>
+<div class="desc"><strong>功能：</strong>判斷每一筆 party 是否不等於 Blue。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$party != "Blue"</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] FALSE TRUE FALSE TRUE TRUE FALSE TRUE FALSE FALSE TRUE</pre>
+<div class="interp"><strong>結果解讀：</strong>TRUE 表示不是 Blue。</div>
+</div><div class="function-card">
+<span class="fn-title">news$word_count &gt; 7</span>
+<div class="desc"><strong>功能：</strong>判斷 word_count 是否大於 7。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$word_count &gt; 7</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] FALSE FALSE FALSE TRUE TRUE TRUE TRUE TRUE TRUE TRUE</pre>
+<div class="interp"><strong>結果解讀：</strong>第 4–10 row 除前 3 筆外皆大於 7。</div>
+</div><div class="function-card">
+<span class="fn-title">news$party %in% c("Blue", "Green")</span>
+<div class="desc"><strong>功能：</strong>判斷 party 是否屬於指定集合 Blue 或 Green。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$party %in% c("Blue", "Green")</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] TRUE TRUE TRUE TRUE FALSE TRUE TRUE TRUE TRUE TRUE</pre>
+<div class="interp"><strong>結果解讀：</strong>只有 Neutral 不在這個集合中。</div>
+</div><div class="function-card">
+<span class="fn-title">news$party == "Blue" &amp; news$word_count &gt;= 8</span>
+<div class="desc"><strong>功能：</strong>& 代表 AND：兩個條件都成立才是 TRUE。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$party == "Blue" &amp; news$word_count &gt;= 8</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] FALSE FALSE FALSE FALSE FALSE TRUE FALSE TRUE TRUE FALSE</pre>
+<div class="interp"><strong>結果解讀：</strong>第 6、8、9 rows 同時為 Blue 且 word_count ≥ 8。</div>
+</div><div class="function-card">
+<span class="fn-title">news$party == "Blue" | news$party == "Neutral"</span>
+<div class="desc"><strong>功能：</strong>| 代表 OR：任一條件成立即為 TRUE。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">news$party == "Blue" | news$party == "Neutral"</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] TRUE FALSE TRUE FALSE TRUE TRUE FALSE TRUE TRUE FALSE</pre>
+<div class="interp"><strong>結果解讀：</strong>Blue 或 Neutral 的 rows 會回傳 TRUE。</div>
+</div><div class="function-card">
+<span class="fn-title">which(news$party == "Blue")</span>
+<div class="desc"><strong>功能：</strong>which() 把 Logical TRUE 的位置轉成 row index。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">which(news$party == "Blue")</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 1 3 6 8 9</pre>
+<div class="interp"><strong>結果解讀：</strong>Blue 出現在第 1、3、6、8、9 rows。</div>
+</div><span class="toc-banner">10. 文本搜尋與文字處理</span><div class="function-card">
+<span class="fn-title">grepl("中國", news$text)</span>
+<div class="desc"><strong>功能：</strong>搜尋每筆文字是否包含指定字詞，逐筆回傳 TRUE / FALSE。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">grepl("中國", news$text)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] TRUE FALSE FALSE TRUE FALSE FALSE TRUE FALSE FALSE FALSE</pre>
+<div class="interp"><strong>結果解讀：</strong>第 1、4、7 rows 包含「中國」。</div>
+</div><div class="function-card">
+<span class="fn-title">sum(grepl("中國", news$text))</span>
+<div class="desc"><strong>功能：</strong>把 grepl() 的 TRUE 視為 1 加總，計算符合條件的文本數。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">sum(grepl("中國", news$text))</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 3</pre>
+<div class="interp"><strong>結果解讀：</strong>共有 3 筆 text 包含「中國」。</div>
+</div><div class="function-card">
+<span class="fn-title">grep("中國", news$text)</span>
+<div class="desc"><strong>功能：</strong>grep() 回傳符合文字條件的位置，而不是 TRUE / FALSE。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">grep("中國", news$text)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 1 4 7</pre>
+<div class="interp"><strong>結果解讀：</strong>包含「中國」的是第 1、4、7 rows。</div>
+</div><div class="function-card">
+<span class="fn-title">gsub("台灣", "臺灣", news$text)</span>
+<div class="desc"><strong>功能：</strong>在文字中搜尋指定字串並進行替換。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">gsub("台灣", "臺灣", news$text)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output"> [1] "中國施壓台"                 "臺灣強化外交"
+ [3] "政府改善兩岸"               "中國增加軍事壓力"
+ [5] "外交行程受到關注"           "政府強調民主安全"
+ [7] "中國影響區域安全穩定"       "臺灣持續拓展國際外交與合作"
+ [9] "臺灣持續拓展國際外交與合作" "臺灣購買美國戰鬥機"</pre>
+<div class="interp"><strong>結果解讀：</strong>所有「台灣」都被替換成「臺灣」。</div>
+</div>
+<span class="toc-banner">11. 工作空間管理：rm() 與 save.image()</span>
+
+<div class="function-card">
+<span class="fn-title">rm(A)</span>
+<div class="desc"><strong>功能：</strong><code>rm()</code> = remove，用來從目前的 R Environment 中刪除指定物件。</div>
+<div class="note"><strong>注意：</strong><code>rm(A)</code> 只會刪除 R session 裡的物件 A，不會刪除電腦中的原始資料檔。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">rm(A)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">A 從 Environment 中消失。</pre>
+<div class="interp"><strong>結果解讀：</strong>前面建立的暫時 data frame <code>A</code> 已從目前工作空間移除；<code>news</code> 仍然存在。</div>
+</div>
+
+<div class="function-card">
+<span class="fn-title">save.image()</span>
+<div class="desc"><strong>功能：</strong><code>save.image()</code> 把目前 R session 中 Environment 裡已建立的所有物件，一次儲存成一個 <code>.RData</code> 檔案。</div>
+<div class="note"><strong>.RData 儲存的是物件，不是 R code。</strong>例如目前的 <code>news</code>、<code>newc</code> 與其他 vectors / data frames 都可以一起保存。正式分析仍應保留可重現的 <code>.R</code> script。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">save.image("Week01_統計2026.RData")</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">目前 Environment 中的所有物件被儲存到：
+Week01_統計2026.RData</pre>
+<div class="interp"><strong>結果解讀：</strong>這個檔案會儲存在目前的 working directory。之後可以使用 <code>load("Week01_統計2026.RData")</code> 把這些物件重新載入 R。</div>
+</div>
+
+<span class="toc-banner">12. 最後才教：建立與合併 Data frame</span><div class="note"><strong>教學順序：</strong>先學會使用既有資料，再理解資料如何建立。以下才開始介紹 <code>c()</code>、<code>data.frame()</code>、<code>cbind()</code> 與 <code>rbind()</code>。</div><div class="function-card">
+<span class="fn-title">c()</span>
+<div class="desc"><strong>功能：</strong>combine：把多個值組合成一個 vector。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">party &lt;- c("Blue", "Green", "Blue")
+party</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "Blue" "Green" "Blue"</pre>
+<div class="interp"><strong>結果解讀：</strong>建立一個含 3 個元素的 character vector。</div>
+</div><div class="function-card">
+<span class="fn-title">data.frame()</span>
+<div class="desc"><strong>功能：</strong>把多個等長 vectors 組成一個 data frame。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">mini_news &lt;- data.frame(
+  id = c(1,2,3),
+  media = c("A報","B報","C報"),
+  party = c("Blue","Green","Blue")
+)
+mini_news</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">  id media party
+1  1   A報  Blue
+2  2   B報 Green
+3  3   C報  Blue</pre>
+<div class="interp"><strong>結果解讀：</strong>建立一個 3 rows × 3 columns 的小型 data frame。</div>
+</div><div class="function-card">
+<span class="fn-title">cbind()</span>
+<div class="desc"><strong>功能：</strong>column bind：在 data frame 旁邊增加 column。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">word_count &lt;- c(5, 6, 6)
+cbind(mini_news, word_count)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">  id media party word_count
+1  1   A報  Blue          5
+2  2   B報 Green          6
+3  3   C報  Blue          6</pre>
+<div class="interp"><strong>結果解讀：</strong>在 mini_news 右側新增 word_count column。</div>
+</div><div class="function-card">
+<span class="fn-title">rbind()</span>
+<div class="desc"><strong>功能：</strong>row bind：在 data frame 下方增加 row。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">new_row &lt;- data.frame(id=4, media="D報", party="Green")
+rbind(mini_news, new_row)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">  id media party
+1  1   A報  Blue
+2  2   B報 Green
+3  3   C報  Blue
+4  4   D報 Green</pre>
+<div class="interp"><strong>結果解讀：</strong>新增第 4 筆 observation。</div>
+</div><div class="function-card">
+<span class="fn-title">1:5</span>
+<div class="desc"><strong>功能：</strong>快速建立連續整數序列。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">1:5</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] 1 2 3 4 5</pre>
+<div class="interp"><strong>結果解讀：</strong>產生 1 到 5 的 vector。</div>
+</div><div class="function-card">
+<span class="fn-title">rep()</span>
+<div class="desc"><strong>功能：</strong>repeat：重複指定的值或 vector。</div>
+<div class="label">R 指令</div>
+<pre><code class="language-r">rep(c("Blue", "Green"), 3)</code></pre>
+<div class="label">執行結果</div>
+<pre class="output">[1] "Blue" "Green" "Blue" "Green" "Blue" "Green"</pre>
+<div class="interp"><strong>結果解讀：</strong>Blue、Green 這組值被重複 3 次。</div>
+</div>
+<details>
+  <summary>這一頁需要記住的索引規則</summary>
+  <div class="tips-block">
+    <p><code>news[3, 2]</code>：第 3 row、第 2 column 的 cell。</p>
+    <p><code>A &lt;- news[c(4, 6, 9:10), ]</code>：抽取第 4、6、9、10 rows，保留全部 columns，並存成 A。</p>
+    <p><code>news[, c(2, 5)]</code>：保留全部 rows，只取第 2、5 columns。</p>
+    <p><code>news[10, 3] &lt;- "Blue"</code>：修改第 10 row、第 3 column 的 cell value。</p>
+    <p><code>range(news$word_count, na.rm = TRUE)</code>：查看 word_count 的最小值與最大值。</p>
+    <p><code>rm(A)</code>：從 Environment 移除 A。</p>
+    <p><code>save.image("Week01_統計2026.RData")</code>：保存目前 Environment 中的所有物件。</p>
+  </div>
+</details>
+<div class="footer"><p>倪世傑 George S. J. Nee © 2026</p></div>
+
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week01｜RStudio、Project、資料匯入與 Data frame 基礎</title>
+<style>
+
+    body {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      line-height: 1.75;
+      background: #fafafa;
+      color: #2c3e50;
+      font-size: 24px !important;
+    }
+
+    pre code {
+      font-size: 22px !important;
+      line-height: 1.65 !important;
+      display: block;
+      padding: 14px;
+      background: #fff !important;
+      border: 1px solid #e1e8ed;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 5px 0;
+    }
+
+    details { margin: 20px 0; }
+    summary {
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #f0f8ff, #e6f3ff);
+      border-radius: 8px;
+      border-left: 6px solid #3498db;
+      transition: all 0.3s;
+    }
+    summary:hover { background: #d6eaff; }
+    details .tips-block p { line-height: 1.45 !important; margin: 0.35em !important; }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin: 20px 0;
+      color: #2c3e50;
+      line-height: 1.2;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei UI', sans-serif;
+    }
+    .hero p {
+      text-align: center;
+      font-size: 1.5rem;
+      margin: 4px 0;
+      color: #34495e;
+      line-height: 1.3;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    .toc-banner {
+      display: block;
+      background: #e6f2ff;
+      color: #2c3e50;
+      font-size: 26px !important;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin: 20px 0 10px 0;
+    }
+    .btoc-banner {
+      display: block;
+      background: #bffff3;
+      color: #2c3e50;
+      font-size: 24px !important;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 12px 0 6px 0;
+    }
+    .ctoc-banner {
+      display: block;
+      background: #e9e9e9;
+      color: #2c3e50;
+      font-size: 20px !important;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin: 5px 0;
+    }
+    .ttoc-banner {
+      display: block;
+      background: #e9fade;
+      color: #2c3e50;
+      font-size: 26px !important;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    .pane-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0 28px 0;
+    }
+    .pane-card {
+      background: #fff;
+      border: 1px solid #dfe7ee;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    }
+    .pane-card h3 { margin: 0 0 8px 0; font-size: 1.35rem; color: #245b86; }
+    .pane-card p { margin: 5px 0; font-size: 0.95em; }
+    .pane-card .where { font-weight: 700; color: #16a085; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e1e8ed;
+      margin: 20px 0;
+    }
+    .flow span {
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #e6f2ff;
+      font-weight: 700;
+    }
+    .flow b { color: #7f8c8d; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin: 16px 0 28px 0;
+      font-size: 0.9em;
+    }
+    th, td { border: 1px solid #d9e1e8; padding: 12px 14px; vertical-align: top; }
+    th { background: #e6f2ff; text-align: left; }
+    tr:nth-child(even) td { background: #fbfdff; }
+
+    .note {
+      background: #fff8e8;
+      border-left: 6px solid #f39c12;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 8px;
+    }
+    .good {
+      background: #eefaf1;
+      border-left: 6px solid #27ae60;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 8px;
+    }
+    .mini {
+      font-size: 0.88em;
+      color: #5f6f7f;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px 16px;
+      align-items: start;
+      margin: 10px 0 25px 0;
+    }
+    .time {
+      background: #2f80b9;
+      color: white;
+      font-weight: 700;
+      border-radius: 8px;
+      text-align: center;
+      padding: 8px 6px;
+    }
+    .activity {
+      background: #fff;
+      border: 1px solid #dde5ec;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 70px;
+      padding: 30px;
+      color: #7f8c8d;
+      border-top: 2px solid #ecf0f1;
+      font-size: 1.05rem;
+    }
+
+    a { color: #2471a3; }
+    kbd {
+      background: #f3f3f3;
+      border: 1px solid #ccc;
+      border-bottom: 2px solid #bbb;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: .82em;
+    }
+
+    @media (max-width: 850px) {
+      body { font-size: 20px !important; padding: 16px; }
+      .pane-grid { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 90px 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1.2rem; }
+    }
+  
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>國立政治大學選舉研究中心 陳陸輝教授<br>社會科學統計實作</h1>
+  <p><strong>Week01 - RStudio 介面與基本操作</strong></p>
+  <p>2026-12-02</p>
+  <p>講員：倪世傑 博士</p>
+  <p>E-mail：georgenee0502@gmail.com</p>
+</div>
+
+<details open>
+  <summary>學習目標</summary>
+  <div class="tips-block">
+    <p>1. 認識 RStudio 的四個主要工作區及其正確位置。</p>
+    <p>2. 建立課程資料夾與 RStudio Project，理解 working directory。</p>
+    <p>3. 讀入 CSV、Excel 與 SPSS 資料。</p>
+    <p>4. 使用 news data frame 認識 View()、$、class()、資料類型與型態轉換。</p>
+  </div>
+</details>
+
+<span class="toc-banner">教學流程</span>
+<div class="timeline">
+  <div class="time">A</div><div class="activity"><strong>RStudio 四個主要 Pane</strong>：Source、Console、Environment、Output。</div>
+  <div class="time">B</div><div class="activity"><strong>建立資料夾與 Project</strong></div>
+  <div class="time">C</div><div class="activity"><strong>Working Directory</strong></div>
+  <div class="time">D</div><div class="activity"><strong>讀入 CSV、Excel、SPSS</strong></div>
+  <div class="time">E</div><div class="activity"><strong>Data frame 與 Column</strong></div>
+</div>
+
+<span class="toc-banner">1. RStudio 的四個主要 Pane</span>
+<p>RStudio 預設介面可理解成四個主要工作區。以下依照畫面中的實際相對位置排列。</p>
+
+<div class="pane-grid">
+  <div class="pane-card" style="grid-column:1;grid-row:1;">
+    <h3>① Source — 程式編輯區</h3>
+    <p class="where">預設：左上</p>
+    <p>撰寫、修改、儲存 <code>.R</code> script 的地方。</p>
+  </div>
+
+  <div class="pane-card" style="grid-column:2;grid-row:1;">
+    <h3>③ Environment — 工作環境區</h3>
+    <p class="where">預設：右上</p>
+    <p>顯示目前 R session 中已建立的物件，例如 data frame、vector、model。</p>
+  </div>
+
+  <div class="pane-card" style="grid-column:1;grid-row:2;">
+    <h3>② Console — 執行與訊息區</h3>
+    <p class="where">預設：左下</p>
+    <p>R 真正執行指令的地方。計算結果、warning、error 通常會顯示在這裡。</p>
+  </div>
+
+  <div class="pane-card" style="grid-column:2;grid-row:2;">
+    <h3>④ Output — 輸出與工具區</h3>
+    <p class="where">預設：右下</p>
+    <p>常見分頁包括 Files、Plots、Packages、Help、Viewer。</p>
+  </div>
+</div>
+<span class="toc-banner">2. 先建立本課程的資料夾</span><p>在 Finder 中：</p>
+<p>Documents</p>
+<p>└── 社會科學統計2026</p>
+<p>本課程示範路徑：</p>
+<p>/Users/mac/Documents/社會科學統計2026</p>
+<p>這個資料夾先放入：</p>
+<p>1. news.csv</p>
+<p>2. 德國地方選舉2024.xlsx</p>
+<p>3. 傳播行為data.sav</p>
+<div class="good"><strong>原則：</strong></div>
+<p>一個研究案 → 一個資料夾 → 一個 RStudio Project</p><span class="toc-banner">3. 在 RStudio 建立 Project</span><span class="btoc-banner">Step 00</span>
+<p>將下載的檔案中 社會科學2026 這個檔案，解壓縮之後，放入Documents （文件）</p>
+<span class="btoc-banner">Step 01</span>
+<p>打開 RStudio。</p>
+<span class="btoc-banner">Step 02</span>
+<p>右上方選單：</p>
+<p>→ New Project</p>
+<span class="btoc-banner">Step 03</span>
+<p>選擇：</p>
+<p>Existing Directory</p>
+<span class="btoc-banner">Step 04</span>
+<p>按 Browse，</p>
+<p>找到：</p>
+<p>Documents/社會科學統計2026</p>
+<span class="btoc-banner">Step 05</span>
+<p>按：</p>
+<p>Create Project</p>
+<p>完成後，RStudio 會在這個資料夾建立一個 .Rproj 檔案。</p>
+<p>之後只要開啟這個 .Rproj，</p>
+<p>就能回到這個研究案的工作空間。</p><span class="toc-banner">4. Working Directory</span><p>getwd()</p>
+<span class="ttoc-banner">功能：</span>
+<p>查看 R 目前正在使用哪一個 working directory。</p>
+<pre><code class="language-r"><span class="ctoc-banner">getwd()</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">"/Users/mac/Documents/社會科學統計/社會科學統計2026"
+說明：我儲存在空間是在Documents ⭢ 社會科學統計 ⭢ 社會科學統計2026</span></code></pre>
+<p>setwd()</p>
+<span class="ttoc-banner">功能：</span>
+<p>手動指定 working directory。</p>
+<pre><code class="language-r"><span class="ctoc-banner">setwd("/Users/mac/Documents/社會科學統計/社會科學統計2026")</span></code></pre>
+<p>再檢查一次。</p>
+<pre><code class="language-r"><span class="ctoc-banner">getwd()</span></code></pre>
+<p>查看目前資料夾裡有哪些檔案。</p>
+<pre><code class="language-r"><span class="ctoc-banner">list.files()
+[1] "news.csv"                          
+[2] "tutorial"                          
+[3] "Week01_RStudio介面_15分鐘講義.html"
+[4] "傳播行為data.sav"                  
+[5] "德國地方選舉2024.xlsx"             
+[6] "社會科學統計2026.Rproj"            
+[7] "社科統計方法2025.keys副本.pptx"    </span></code></pre><span class="toc-banner">5. 先儲存這份 R 檔案</span><p>建議檔名：</p>
+<p>Week01_統計2026.RData</p>
+<p>.RData 是副檔名，如同 .docx, .pages, .pdf 一樣。</p>
+<p>儲存在：</p>
+<p>Documents/社會科學統計/社會科學統計2026</p>
+<p>之後所有示範程式碼都繼續寫在這份 .RData 檔案中。</p>
+<p>save.image("Week01_統計2026.RData")</p>
+<span class="ttoc-banner">功能：</span>
+<p>save.image() 會把目前R session中Environment裡已建立的所有物件一次儲存起來，例如 data frame、向量、模型等。</p><span class="toc-banner">6. 讀入 CSV</span><p>R語言的思維</p>
+<p>讀入檔案 ⭢ 進入R 對資料進行manipulation、統計 為一個暫存值 ⭢ 再輸出為檔案</p>
+<p>.csv 不需要另外安裝套件。</p>
+<p>read.csv()</p>
+<span class="ttoc-banner">功能：</span>
+<p>讀入 CSV 格式資料。</p>
+<pre><code class="language-r"><span class="ctoc-banner">news &lt;- read.csv("news.csv")</span></code></pre>
+<p>可以從右往左讀：</p>
+<p>read.csv("news.csv") 先把 news.csv 讀進 R，然後把讀到的資料指定給 news。</p>
+<span class="ttoc-banner">說明：</span>
+<p>“&lt;-”  assignment operator，指派運算子。</p>
+<p>read.csv()，是一種function(功能)，讀取.csv格式的資料檔，並把它帶進R。</p>
+<p>csv == comma separated values 以逗號分格的值</p>
+<p>每一個row就是一筆資料，每個欄位之間用逗號 , 分隔。</p>
+<pre><code class="language-r"><span class="ctoc-banner">name,party,word_count
+A報,Blue,10
+B報,Green,13</span></code></pre>
+<p>查看資料。</p>
+<pre><code class="language-r"><span class="ctoc-banner">View(news)</span></code></pre>
+<p>View() 是 RStudio 裡用來用[表格方式]查看資料物件的 function。</p><span class="toc-banner">7. install.packages() 與 library()</span><p>install.packages()</p>
+<span class="ttoc-banner">功能：</span>
+<p>從網路安裝 R package。</p>
+<p>打開一個資料夾，到關閉為止，只需要安裝一次。</p>
+<p>library()</p>
+<span class="ttoc-banner">功能：</span>
+<p>在目前這次 R session [載入]已經安裝的 package。</p>
+<p>重新開啟 RStudio 後，</p>
+<p>通常需要重新 library()，</p>
+<p>但不需要每次重新 install.packages()。</p><span class="toc-banner">8. 讀入 Excel：.xlsx</span><p>讀取 Excel，我們使用 readxl package。</p>
+<p>第一次使用時先安裝：</p>
+<pre><code class="language-r"><span class="ctoc-banner">install.packages("readxl")</span></code></pre>
+<p>install.packages() 是用來**安裝 R 套件（package）**的 function。</p>
+<p>R Package 可以把它理解成 R 的「功能擴充模組」。R 本身已經有一套基本功能，但很多較專門的資料處理、統計分析、繪圖或檔案讀取功能，是由額外的 package 提供。</p>
+<p>每次重新開啟 RStudio 後，需要載入：</p>
+<pre><code class="language-r"><span class="ctoc-banner">library(readxl)</span></code></pre>
+<p>install = 安裝到電腦；library = 這次把它叫進來使用。</p>
+<p>read_excel()</p>
+<span class="ttoc-banner">功能：</span>
+<p>讀取 .xlsx 或 .xls 檔案。</p>
+<pre><code class="language-r"><span class="ctoc-banner">germany &lt;- read_excel("德國地方選舉2024.xlsx")</span></code></pre>
+<p>查看資料。</p>
+<pre><code class="language-r"><span class="ctoc-banner">View(germany)</span></code></pre><span class="toc-banner">9. 讀入 SPSS：.sav</span><p>讀取 SPSS .sav 檔案，我們使用 haven package。</p>
+<p>第一次使用時先安裝：</p>
+<pre><code class="language-r"><span class="ctoc-banner">install.packages("haven")</span></code></pre>
+<p>haven 是一個專門用來讀取與寫入其他統計軟體資料格式的 R package，特別適合處理 SPSS、Stata 與 SAS 的資料檔。</p>
+<p>每次重新開啟 RStudio 後，需要載入：</p>
+<pre><code class="language-r"><span class="ctoc-banner">library(haven)</span></code></pre>
+<p>read_sav()</p>
+<span class="ttoc-banner">功能：</span>
+<p>讀取 SPSS 的 .sav 檔案。</p>
+<pre><code class="language-r"><span class="ctoc-banner">behavior &lt;- read_sav("傳播行為data.sav")</span></code></pre>
+<p>查看資料。</p>
+<pre><code class="language-r"><span class="ctoc-banner">View(behavior)</span></code></pre><span class="toc-banner">10. Data Viewer 與 View()</span><p>View()</p>
+<span class="ttoc-banner">功能：</span>
+<p>在 RStudio 中開啟 Data Viewer，</p>
+<p>把 data frame 用表格方式顯示。</p>
+<span class="ttoc-banner">基本語法：</span>
+<p>View(物件名稱)</p>
+<span class="ttoc-banner">例如：</span>
+<pre><code class="language-r"><span class="ctoc-banner">View(news)</span></code></pre>
+<p>Data frame 的基本結構：</p>
+<p>Row    = observation</p>
+<p>Column = variable</p>
+<p>Cell   = value</p><span class="toc-banner">11. news：本週主要示範 data frame</span><p>之後的 data frame、column type、</p>
+<p>基本語法與文字搜尋，統一使用 news。</p><span class="toc-banner">12. 先認識 $</span><p>$ : dollar sign operator</p>
+<span class="ttoc-banner">功能：</span>
+<p>從 data frame 中指定某一個 column。</p>
+<span class="ttoc-banner">基本語法：</span>
+<p>dataframe$column</p>
+<span class="ttoc-banner">例如：</span>
+<pre><code class="language-r"><span class="ctoc-banner">news$text</span></code></pre>
+<p>news$text</p>
+<p>表示：</p>
+<p>抽取 news 這個 data frame 裡的 text column。</p><span class="toc-banner">13. 檢查 Column 的資料型態</span><p>class()</p>
+<span class="ttoc-banner">功能：</span>
+<p>查看物件或 column 的資料型態。</p>
+<pre><code class="language-r"><span class="ctoc-banner">class(news$word_count)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(news$text)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(news$party)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(news$date)</span></code></pre><span class="toc-banner">14. 五種常見的 Column 類型</span><p>Numeric 數值型資料</p>
+<span class="ttoc-banner">例如：</span>
+<p>id、word_count</p>
+<p>Integer 整數型資料</p>
+<p>例如：頁數、投票人數、政黨數、點👍次數</p>
+<p>Category 類別型資料</p>
+<p>在 R 中通常使用 factor。</p>
+<span class="ttoc-banner">例如：</span>
+<p>政黨、人名（optional）、國名</p>
+<p>Character</p>
+<p>可以分割的文字資料。</p>
+<span class="ttoc-banner">例如：</span>
+<p>晴空萬里、選情激烈</p>
+<p>Time</p>
+<p>日期或時間。</p>
+<span class="ttoc-banner">例如：</span>
+<p>2003, 2003-10-10, 2003-10-10 18:22:33</p><span class="toc-banner">15. Column 型態轉換</span><p>as.factor()</p>
+<span class="ttoc-banner">功能：</span>
+<p>轉成 Category / factor。</p>
+<pre><code class="language-r"><span class="ctoc-banner">news$party &lt;- as.factor(news$party)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(news$party)</span></code></pre>
+<p>as.character()</p>
+<span class="ttoc-banner">功能：</span>
+<p>轉成 Character。</p>
+<pre><code class="language-r"><span class="ctoc-banner">news$party &lt;- as.character(news$party)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(news$party)</span></code></pre>
+<p>示範完後，</p>
+<p>再把 party 轉回 factor。</p>
+<pre><code class="language-r"><span class="ctoc-banner">news$party &lt;- as.factor(news$party)</span></code></pre>
+<p>as.Date()</p>
+<span class="ttoc-banner">功能：</span>
+<p>把日期文字轉成 Date。</p>
+<pre><code class="language-r"><span class="ctoc-banner">date_text &lt;- "2026-05-05"</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(date_text)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">date_text &lt;- as.Date(date_text)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(date_text)</span></code></pre>
+<p>as.numeric()</p>
+<span class="ttoc-banner">功能：</span>
+<p>把可以轉換的內容轉成 Numeric。</p>
+<pre><code class="language-r"><span class="ctoc-banner">word_text &lt;- "13"</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(word_text)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">word_text &lt;- as.numeric(word_text)</span></code></pre>
+<pre><code class="language-r"><span class="ctoc-banner">class(word_text)</span></code></pre><span class="toc-banner">16. Logical：條件判斷產生 TRUE / FALSE</span><pre><code class="language-r"><span class="ctoc-banner">news$word_count &gt; 7</span></code></pre>
+<p>文字搜尋也會產生 Logical。</p>
+<pre><code class="language-r"><span class="ctoc-banner">grepl("中國", news$text)</span></code></pre>
+<p>grepl()</p>
+<span class="ttoc-banner">功能：</span>
+<p>在文字中搜尋指定的字詞或字串，</p>
+<p>並逐筆回傳 TRUE 或 FALSE。</p>
+<p>TRUE  = 找到指定文字</p>
+<p>FALSE = 沒有找到指定文字</p>
+<span class="ttoc-banner">基本語法：</span>
+<p>grepl("要搜尋的文字", 在哪裡的資料)</p><span class="toc-banner">17. 一次檢查所有 Columns</span><p>sapply()</p>
+<span class="ttoc-banner">功能：</span>
+<p>對 data frame 每一個 column 執行相同 function。</p>
+<pre><code class="language-r"><span class="ctoc-banner">sapply(news, class)</span></code></pre>
+<p>...1          id       media       party  word_count</p>
+<p>"numeric"   "numeric" "character" "character"   "numeric"</p>
+<p>text        date</p>
+<p>"character"      "Date"</p>
+<p>str()</p>
+<span class="ttoc-banner">功能：</span>
+<p>查看 data frame 的資料結構。</p>
+<pre><code class="language-r"><span class="ctoc-banner">str(news)</span></code></pre>
+<p>spc_tbl_ [9 × 7] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</p>
+<p>$ ...1      : num [1:9] 1 2 3 4 5 6 7 8 9</p>
+<p>$ id        : num [1:9] 1 2 3 4 5 6 7 8 8</p>
+<p>$ media     : chr [1:9] "A報" "B報" "C報" "D報" ...</p>
+<p>$ party     : chr [1:9] "Blue" "Green" "Blue" "Green" ...</p>
+<p>$ word_count: num [1:9] 5 6 6 8 8 8 10 13 13</p>
+<p>$ text      : chr [1:9] "中國施壓台" "台灣強化外交" "政府改善兩岸" "中國增加軍事壓力" ...</p>
+<p>$ date      : Date[1:9], format: "2026-04-20" ...</p>
+<p>- attr(*, "spec")=</p>
+<p>.. cols(</p>
+<p>..   ...1 = col_double(),</p>
+<p>..   id = col_double(),</p>
+<p>..   media = col_character(),</p>
+<p>..   party = col_character(),</p>
+<p>..   word_count = col_double(),</p>
+<p>..   text = col_character(),</p>
+<p>..   date = col_date(format = "")</p>
+<p>.. )</p>
+<p>- attr(*, "problems")=&lt;pointer: 0x11df6f0c0&gt;</p><div class="footer"><p>倪世傑 George S. J. Nee © 2026</p></div>
+</body>
+</html>
